@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're Invited | Engagement Celebration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Unicons for Icons -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+    <div class="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <header class="hero" id="home">
+        <div class="hero-bg">
+            <img src="assets/couple-image.jpg" alt="Engagement Background" id="hero-img">
+            <div class="overlay"></div>
+        </div>
+        <div class="hero-content reveal">
+            <p class="subtitle">Join us to celebrate the engagement of</p>
+            <h1 class="title">Anshif & Rinsha</h1>
+            <p class="date-highlight">October 24, 2026</p>
+            <a href="#details" class="btn primary-btn">View Details</a>
+        </div>
+    </header>
+
+    <section class="story section-padding" id="story">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>Our Story</h2>
+                <div class="divider"></div>
+            </div>
+            <p class="story-text">
+                From a chance meeting to a beautiful journey of love and companionship, we've decided on forever. We are thrilled to invite you to celebrate this special milestone in our lives as we exchange rings and promises.
+            </p>
+        </div>
+    </section>
+
+    <section class="details section-padding" id="details">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>When & Where</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="details-grid">
+                <div class="detail-card">
+                    <i class="uil uil-calendar-alt icon"></i>
+                    <h3>The Date</h3>
+                    <p>Saturday, October 24th, 2026</p>
+                    <p>6:00 PM Onwards</p>
+                </div>
+                <div class="detail-card">
+                    <i class="uil uil-map-marker icon"></i>
+                    <h3>The Venue</h3>
+                    <p>Kundoor</p>
+                    <p>Kerala</p>
+                    <a href="#" class="link-text">Get Directions</a>
+                </div>
+                <div class="detail-card">
+                    <i class="uil uil-glass-martini icon"></i>
+                    <h3>Celebration</h3>
+                    <p>Ring Ceremony</p>
+                    <p>Followed by Dinner & Dancing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="countdown-section section-padding reveal">
+        <div class="container">
+            <h2>Counting Down the Days</h2>
+            <div class="countdown" id="countdown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <p>Days</p>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <p>Hours</p>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <p>Minutes</p>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <p>Seconds</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="rsvp section-padding" id="rsvp">
+        <div class="container reveal">
+            <div class="rsvp-card">
+                <h2>RSVP</h2>
+                <p>Please let us know if you can make it by October 10th.</p>
+                <form class="rsvp-form" id="rsvpForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="attendance" required>
+                            <option value="" disabled selected>Will you attend?</option>
+                            <option value="yes">Joyfully Accept</option>
+                            <option value="no">Regretfully Decline</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="guests" placeholder="Number of Guests" min="1" max="5">
+                    </div>
+                    <button type="submit" class="btn primary-btn">Send RSVP</button>
+                </form>
+                <div id="form-message" class="form-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="names">Anshif & Rinsha</p>
+            <p>Looking forward to celebrating with you!</p>
+            <div class="creator-mention">
+                <p>Designed & Created with ❤️ by <span class="creator-name">CLIXCO</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
