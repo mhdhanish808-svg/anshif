@@ -58,17 +58,40 @@ document.addEventListener('DOMContentLoaded', () => {
     rsvpForm.addEventListener('submit', (e) => {
         e.preventDefault();
         
-        // Simulating form submission
         const submitBtn = rsvpForm.querySelector('button');
         const originalText = submitBtn.innerText;
         submitBtn.innerText = 'Sending...';
         submitBtn.disabled = true;
 
-        setTimeout(() => {
+        const name = document.getElementById('name').value;
+        const attendanceValue = document.getElementById('attendance').value;
+        const guests = document.getElementById('guests').value;
+
+        let attendance = "";
+        if (attendanceValue === "yes") {
+            attendance = "joyfully accept";
+        } else if (attendanceValue === "no") {
+            attendance = "regretfully decline";
+        }
+
+        const formData = new FormData();
+        formData.append('entry.1677062363', name);
+        formData.append('entry.1393439586', attendance);
+        if (guests) {
+            formData.append('entry.265197651', guests);
+        }
+
+        fetch('https://docs.google.com/forms/u/0/d/e/1FAIpQLSemIdpl3ScNFCg2CR3-ZvvKylP2nLEScwZkfhe6cEcxVNFUpQ/formResponse', {
+            method: 'POST',
+            body: formData,
+            mode: 'no-cors'
+        })
+        .then(() => {
             submitBtn.innerText = originalText;
             submitBtn.disabled = false;
             
             formMessage.innerText = "Thank you! Your RSVP has been received.";
+            formMessage.style.color = "#2e7d32";
             formMessage.classList.add('success');
             rsvpForm.reset();
             
@@ -76,6 +99,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 formMessage.classList.remove('success');
                 formMessage.innerText = "";
             }, 5000);
-        }, 1500);
+        })
+        .catch(error => {
+            submitBtn.innerText = originalText;
+            submitBtn.disabled = false;
+            
+            formMessage.innerText = "Error sending RSVP. Please try again later.";
+            formMessage.style.color = "red";
+            formMessage.classList.add('success'); // So it becomes block
+        });
     });
 });
